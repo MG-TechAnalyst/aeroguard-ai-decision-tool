@@ -1,0 +1,7 @@
+﻿airport_code,airport_name,icao_code,historical_records,operated_flights,dep15_count,historical_delay_rate_15,cancellations,historical_cancellation_rate,historical_risk_band,base_team_slots,live_weather_override,max_team_units_override,notes
+ORD,Chicago O'Hare International,KORD,32301,31892,9417,0.29527781261758435,409,0.01266214668276524,HIGH,1,,,
+DEN,Denver International,KDEN,27023,26973,6853,0.2540688836985133,50,0.0018502756910779706,WATCH,1,,,
+DFW,Dallas/Fort Worth International,KDFW,26395,26266,7253,0.27613645016370975,129,0.004887289259329419,HIGH,1,,,
+ATL,Hartsfield-Jackson Atlanta International,KATL,25424,25306,5146,0.203350983956374,118,0.004641283826305853,WATCH,1,,,
+LAX,Los Angeles International,KLAX,15450,15389,2989,0.19422964455130287,61,0.003948220064724919,LOW,1,,,
+SEA,Seattle-Tacoma International,KSEA,14667,14617,3134,0.2144078812341794,50,0.0034090134315129202,WATCH,1,,,

@@ -1,0 +1,11 @@
+{
+  "name": "aeroguard-decision-support-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check app.js && node --check worker/index.js"
+  },
+  "description": "NCI Big Data and AI in Business DataStory case study prototype"
+}

@@ -1,0 +1,15 @@
+column_name,data_type,unit_or_format,definition,source_or_rule,normal_use
+airport_code,string,3-letter IATA airport code,Unique decision unit identifier,Operating scenario / airport reference,Required
+airport_name,string,airport name,Display name for airport,Operating scenario / airport reference,Required
+icao_code,string,4-letter ICAO station code,Identifier used to retrieve METAR,Airport reference / AWC lookup,Required
+historical_records,integer,flight records,September 2026 BTS records for this airport,Computed from full BTS file,Required
+operated_flights,integer,flights,Records with Cancelled = 0,Computed from full BTS file,Required
+dep15_count,integer,flights,Operated flights with DepDel15 = 1,Computed from full BTS file,Required
+historical_delay_rate_15,decimal,ratio 0 to 1,dep15_count divided by operated_flights,Computed from full BTS file,Required
+cancellations,integer,flights,Cancelled flight records for this airport,Computed from full BTS file,Required
+historical_cancellation_rate,decimal,ratio 0 to 1,Cancellations divided by historical_records,Computed from full BTS file,Required
+historical_risk_band,string,LOW/WATCH/HIGH,Airport-level delay rate band using 132-airport p50/p90 thresholds,Phase 3 Decision Policy,Required
+base_team_slots,integer,team units,Default row-level maximum teams allocated,Explicit fictional operating assumption,Required
+live_weather_override,string,VFR/MVFR/IFR/LIFR or blank,Temporary weather category used for a rehearsal run only,User-controlled rehearsal field,Leave blank in normal use
+max_team_units_override,integer,0 or 1 or blank,Temporary row-level team-cap replacement for rehearsal only,User-controlled rehearsal field,Leave blank in normal use
+notes,string,free text or directive,Manager context; [HOLD] blocks allocation and [NO_DEPLOY] blocks deployment,User-provided operational constraint,Leave blank unless needed

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "I1",
+    "question": "Does the airport with the largest volume also have the highest departure-delay rate?",
+    "finding": "No. ORD had the largest airport record volume (32,301) but a 29.53% delay rate. DAL had the highest rate among 132 airports with at least 500 records: 36.48% across 5,415 records.",
+    "check": "Rates were recomputed as flights with DepDel15=1 and Cancelled=0 divided by all non-cancelled flights; comparator restricted to >=500 records.",
+    "decision_implication": "Do not allocate all response resources using raw delay counts or workload alone; consider both scale and rate.",
+    "limitation": "The six-airport tool focuses on the six highest-volume airports, so DAL is a network benchmark rather than a decision unit."
+  },
+  {
+    "id": "I2",
+    "question": "Is the weekday pattern consistent across large airports, or only a network mix effect?",
+    "finding": "Across the full network, the weighted 15+ minute departure-delay rate was 28.39% on Thu+Fri versus 16.54% on Tue+Wed (1.72x). The same direction held at all six selected airports; their Thu+Fri/Tue+Wed ratios ranged from 1.47x to 1.83x.",
+    "check": "Weighted rates were recomputed within each selected airport and for the network, using delayed operated flights / operated flights.",
+    "decision_implication": "Use weekday as a historical staffing-context variable, but never as a standalone trigger; live airport conditions must still change the recommendation.",
+    "limitation": "Only one month is observed. Weekday association is descriptive, not proof that the weekday causes delay."
+  },
+  {
+    "id": "I3",
+    "question": "Does scheduled departure time relate to the chance of a 15+ minute departure delay?",
+    "finding": "Network rates rose from 7.51% in the 0600-0659 scheduled block to 37.40% in 2000-2059, about 4.98x. The highest-risk block had 23,139 operated flights.",
+    "check": "Grouped by BTS scheduled departure-time block; denominator is operated flights in that block.",
+    "decision_implication": "Time-of-day can guide when management should pay closer attention; it is a network-level historical pattern, not a live forecast for an individual airport.",
+    "limitation": "The data do not establish the mechanism (e.g. congestion, late aircraft propagation or staffing)."
+  },
+  {
+    "id": "I4",
+    "question": "Does airport priority ranking depend on the delay-severity definition?",
+    "finding": "Raising the threshold from 15 to 30 minutes reduced every selected airport rate. The top-three order remained ORD > DFW > DEN; SEA and ATL exchanged positions below them. At 60 minutes the lower ranks changed again.",
+    "check": "Recomputed 15+, 30+ and 60+ rates from DepDelayMinutes using the same operated-flight denominators.",
+    "decision_implication": "Keep both frequency and severity measures in the decision tool rather than selecting airports from one delay threshold only.",
+    "limitation": "These thresholds measure departure delay severity, not passenger harm, cost or recovery-team workload."
+  },
+  {
+    "id": "I5",
+    "question": "Can a monthly average conceal a severe, short-lived disruption that should trigger escalation?",
+    "finding": "On 19 Sep 2026 ORD recorded 80.02% 15+ minute delays among 851 operated flights and 202 cancellations (19.18% of 1,053 records). MDW also recorded a 76.19% delay rate and 24.55% cancellations. The whole network that day had a 27.32% delay rate and 3.05% cancellation rate.",
+    "check": "Daily results were recomputed from full flight rows, with separate denominators for delay and cancellation rates; ORD carrier breakdown also reviewed.",
+    "decision_implication": "A live tool needs an escalation path for current adverse conditions and must show short-term anomalies, not just monthly averages.",
+    "limitation": "This dataset alone does not establish the event\u2019s cause. Do not label it weather-related without independent contemporaneous evidence."
+  },
+  {
+    "id": "I6",
+    "question": "Do delay rate and cancellation rate identify the same highest-risk airports in the wider network?",
+    "finding": "Not necessarily. Among airports with at least 500 records, DAL had the highest delay rate (36.48%); BOS had the highest cancellation rate (3.76%, 453 cancellations across 12,043 records).",
+    "check": "Compared separate rankings and denominators across the same 132-airport >=500-record cohort.",
+    "decision_implication": "Delay response and cancellation response must remain separate policy dimensions.",
+    "limitation": "Rates are one-month estimates; low-volume comparison airports are excluded from this ranking."
+  },
+  {
+    "id": "I7",
+    "question": "Can the historical WeatherDelay field be used as live airport weather?",
+    "finding": "No. The WeatherDelay field is blank on 441,433 of 570,266 rows and, when populated, records a retrospectively attributed delay-cause duration. It is not a current METAR observation or forecast.",
+    "check": "Reviewed source README field definitions and BTS explanations of reported delay causes.",
+    "decision_implication": "Use BTS only for historical operational outcomes; fetch current METAR/TAF independently for the live trigger.",
+    "limitation": "Reported cause data are selective and carrier-attributed; they should not be treated as a complete causal ground truth."
+  }
+]

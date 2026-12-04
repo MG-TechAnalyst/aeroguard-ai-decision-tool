@@ -1,0 +1,100 @@
+{
+  "dataset_period": "2026-09-01 to 2026-09-30",
+  "source_rows": 570266,
+  "operated_flights": 565402,
+  "delay15_flights": 129154,
+  "network_delay15_rate": 0.2284286224668466,
+  "network_delay30_rate": 0.1520847114088737,
+  "network_delay60_rate": 0.0812253936137474,
+  "tuesday_wednesday_weighted_delay15_rate": 0.16540491193694196,
+  "thursday_friday_weighted_delay15_rate": 0.28390577592812954,
+  "ratio_thufri_to_tuewed": 1.7164289294888908,
+  "scheduled_timeblock_lowest": {
+    "DepTimeBlk": "0600-0659",
+    "records": 38355,
+    "operated_flights": 38044,
+    "dep15": 2856,
+    "dep30": 1954,
+    "dep60": 1227,
+    "cancellations": 311,
+    "diversions": 70,
+    "total_scheduled_flights": 38355.0,
+    "delay15_rate": 0.07507097045526233,
+    "delay30_rate": 0.05136158132688466,
+    "delay60_rate": 0.03225212911365787,
+    "cancellation_rate": 0.008108460435406075,
+    "diversion_rate": 0.0018250554034676054
+  },
+  "scheduled_timeblock_highest": {
+    "DepTimeBlk": "2000-2059",
+    "records": 23407,
+    "operated_flights": 23139,
+    "dep15": 8653,
+    "dep30": 6040,
+    "dep60": 3202,
+    "cancellations": 268,
+    "diversions": 46,
+    "total_scheduled_flights": 23407.0,
+    "delay15_rate": 0.37395738795972167,
+    "delay30_rate": 0.26103115951424005,
+    "delay60_rate": 0.13838108820605904,
+    "cancellation_rate": 0.011449566369034905,
+    "diversion_rate": 0.001965224078267185
+  },
+  "cause_fields_missing": {
+    "WeatherDelay": 441433,
+    "CarrierDelay": 441433,
+    "NASDelay": 441433,
+    "SecurityDelay": 441433,
+    "LateAircraftDelay": 441433
+  },
+  "rows_with_any_delay_cause_recorded": 128833,
+  "date_scope_caveat": "One month only; not annual/seasonal evidence.",
+  "causal_caveat": "Delay patterns are descriptive and do not establish that weekday or time of day causes delays.",
+  "live_weather_caveat": "BTS WeatherDelay is a post-flight recorded delay attribution, not an observation of current weather.",
+  "airports_with_at_least_500_records": 132,
+  "airport_delay_rate_percentiles_min500": {
+    "p50": 0.19891247023591407,
+    "p75": 0.22358453676195716,
+    "p90": 0.2677386458915091
+  },
+  "airport_delay_rate_bands_proposed": {
+    "LOW": "< 0.198912",
+    "WATCH": "0.198912 to < 0.267739",
+    "HIGH": ">= 0.267739"
+  },
+  "weekday_pooled_thu_fri_rate": 0.28390577592812954,
+  "weekday_pooled_tue_wed_rate": 0.16540491193694196,
+  "weekday_thu_fri_to_tue_wed_ratio": 1.7164289294888908,
+  "weekday_ratio_range_selected_airports": [
+    1.470809375846982,
+    1.8283289465143304
+  ],
+  "delay_threshold_rankings": {
+    "15_min": [
+      "ORD",
+      "DFW",
+      "DEN",
+      "SEA",
+      "ATL",
+      "LAX"
+    ],
+    "30_min": [
+      "ORD",
+      "DFW",
+      "DEN",
+      "ATL",
+      "SEA",
+      "LAX"
+    ],
+    "60_min": [
+      "ORD",
+      "DFW",
+      "DEN",
+      "ATL",
+      "LAX",
+      "SEA"
+    ]
+  },
+  "controlled_change_test": "CT1: 15-minute threshold changed to 30-minute; every rate fell, top three stayed ORD, DFW, DEN, and ATL/SEA swapped order."
+}

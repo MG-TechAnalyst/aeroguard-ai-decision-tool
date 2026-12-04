@@ -1,0 +1,17 @@
+name = "aeroguard-decision-api"
+main = "index.js"
+compatibility_date = "2026-12-04"
+
+# Configure these in the Cloudflare Worker dashboard or with `wrangler secret put`.
+# Required secrets:
+#   SHEET_CSV_URL    Publicly-readable published CSV URL for the airport_inputs Sheet tab.
+#   OPENAI_API_KEY   Your own API key. Never put this in public/ or GitHub.
+# Optional variables can be added in the dashboard:
+#   OPENAI_MODEL     API model enabled for your account (default: gpt-5.4-mini)
+#   RESPONSE_TEAM_CAP    Scenario capacity (default: 3)
+#   ALLOWED_ORIGIN   Exact GitHub Pages origin, or * for a public academic prototype.
+
+[vars]
+OPENAI_MODEL = "gpt-5.4-mini"
+RESPONSE_TEAM_CAP = "3"
+ALLOWED_ORIGIN = "*"
