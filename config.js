@@ -6,8 +6,7 @@
  * directly as a local file when browser fetch restrictions block the CSV.
  */
 window.AEROGUARD_CONFIG = Object.freeze({
-  API_BASE_URL: "",
-  APP_VERSION: "1.0.0",
+API_BASE_URL: "https://aeroguard-decision-api.mguptamanan.workers.dev",  APP_VERSION: "1.0.0",
   DEMO_DEFAULT_SCENARIO: "baseline",
   DEMO_AIRPORTS: [
   {
